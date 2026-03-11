@@ -1,0 +1,45 @@
+{
+  // --- 核心格式化设置 ---
+  // 指定 Prettier 为默认格式化器
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  // 开启保存时自动格式化
+  "editor.formatOnSave": true,
+  // 针对特定语言的设置
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+
+  // --- 自动修复设置 ---
+  // 关键：保存时让 ESLint 自动修复所有可修复的问题（包括 Prettier 的格式错误）
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+
+  // --- 基础编辑器规范 ---
+  // 缩进使用 2 个空格（NestJS 官方标准）
+  "editor.tabSize": 2,
+  // 插入空格而不是制表符
+  "editor.insertSpaces": true,
+  // 自动删除行尾多余空格
+  "files.trimTrailingWhitespace": true,
+  // 文件末尾确保有一个空行
+  "files.insertFinalNewline": true,
+
+  // --- 搜索与界面优化 ---
+  // 在全局搜索中排除干扰文件夹
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/coverage": true
+  },
+  // 开启文件嵌套（让项目目录更清爽，例如 .env.development 嵌套在 .env 下）
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.patterns": {
+    ".env": ".env.*",
+    "package.json": "package-lock.json, pnpm-lock.yaml, yarn.lock, .eslint*",
+    "tsconfig.json": "tsconfig.*.json"
+  }
+}
